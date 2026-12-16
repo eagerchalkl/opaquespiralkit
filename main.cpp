@@ -53,6 +53,22 @@ void sort_small() {
     (void)values[0];
 }
 
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -66,10 +82,13 @@ int main() {
     shift_right();
     leading_zeros();
     sort_small();
+    reverse_digits();
+    sum_range();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
 }
