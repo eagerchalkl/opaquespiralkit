@@ -101,6 +101,19 @@ void vector_max() {
     (void)best;
 }
 
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -119,10 +132,13 @@ int main() {
     binomial_small();
     char_frequency();
     vector_max();
+    sum_range();
+    factorial_sum();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
