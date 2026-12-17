@@ -63,12 +63,6 @@ void reverse_digits() {
     (void)reversed;
 }
 
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void count_vowels() {
     std::string text = "prism bridge";
     int vowels = 0;
@@ -121,7 +115,6 @@ int main() {
     leading_zeros();
     sort_small();
     reverse_digits();
-    sum_range();
     count_vowels();
     binomial_small();
     char_frequency();
@@ -130,6 +123,7 @@ int main() {
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
