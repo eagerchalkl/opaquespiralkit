@@ -1,16 +1,6 @@
 #include <string>
 #include <vector>
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -101,12 +91,6 @@ void vector_max() {
     (void)best;
 }
 
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void factorial_sum() {
     int acc = 0;
     int fact = 1;
@@ -121,7 +105,6 @@ extern "C" void verdant_compass();
 extern "C" void quiet_signal();
 
 int main() {
-    center_digit();
     swap_values();
     cube_value();
     shift_right();
@@ -132,12 +115,12 @@ int main() {
     binomial_small();
     char_frequency();
     vector_max();
-    sum_range();
     factorial_sum();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
