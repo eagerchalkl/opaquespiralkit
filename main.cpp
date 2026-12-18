@@ -16,12 +16,6 @@ void cube_value() {
     (void)cube;
 }
 
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
-}
-
 void leading_zeros() {
     unsigned int n = 0b000101u;
     int zeros = 0;
@@ -41,16 +35,6 @@ void sort_small() {
         }
     }
     (void)values[0];
-}
-
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
 }
 
 void count_vowels() {
@@ -107,10 +91,8 @@ extern "C" void quiet_signal();
 int main() {
     swap_values();
     cube_value();
-    shift_right();
     leading_zeros();
     sort_small();
-    reverse_digits();
     count_vowels();
     binomial_small();
     char_frequency();
@@ -120,6 +102,7 @@ int main() {
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
