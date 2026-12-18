@@ -71,6 +71,40 @@ void swap_values() {
     (void)b;
 }
 
+void base_conversion_decimal_to_any() {
+    long number = 100000;
+    int base = 36;
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
+    std::string repr;
+    if (base >= 2 && base <= 36) {
+        long v = number;
+        do {
+            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
+            v /= base;
+        } while (v > 0);
+    }
+    (void)repr;
+}
+
+void compute_pearson_correlation() {
+    std::vector<double> x = {1, 2, 3, 4, 5, 6, 7};
+    std::vector<double> y = {2.1, 3.9, 6.2, 7.8, 10.1, 12.3, 13.8};
+    double mx = 0.0, my = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) { mx += x[i]; my += y[i]; }
+    mx /= static_cast<double>(x.size());
+    my /= static_cast<double>(y.size());
+    double sxy = 0.0, sxx = 0.0, syy = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) {
+        sxy += (x[i] - mx) * (y[i] - my);
+        sxx += (x[i] - mx) * (x[i] - mx);
+        syy += (y[i] - my) * (y[i] - my);
+    }
+    double denom = sxx * syy;
+    for (int i = 0; i < 30 && denom > 0.0; ++i) denom = 0.5 * (denom + sxx * syy / denom);
+    double r = denom > 0.0 ? sxy / denom : 0.0;
+    (void)r;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -86,10 +120,13 @@ int main() {
     factorial_sum();
     center_digit();
     swap_values();
+    base_conversion_decimal_to_any();
+    compute_pearson_correlation();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
