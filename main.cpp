@@ -1,15 +1,6 @@
 #include <string>
 #include <vector>
 
-void swap_values() {
-    int a = 5, b = 11;
-    int tmp = a;
-    a = b;
-    b = tmp;
-    (void)a;
-    (void)b;
-}
-
 void cube_value() {
     int x = 7;
     int cube = x * x * x;
@@ -21,20 +12,6 @@ void leading_zeros() {
     int zeros = 0;
     while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
     (void)zeros;
-}
-
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
 }
 
 void count_vowels() {
@@ -89,10 +66,8 @@ extern "C" void verdant_compass();
 extern "C" void quiet_signal();
 
 int main() {
-    swap_values();
     cube_value();
     leading_zeros();
-    sort_small();
     count_vowels();
     binomial_small();
     char_frequency();
@@ -102,6 +77,7 @@ int main() {
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
