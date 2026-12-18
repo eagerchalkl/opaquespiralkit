@@ -7,13 +7,6 @@ void cube_value() {
     (void)cube;
 }
 
-void leading_zeros() {
-    unsigned int n = 0b000101u;
-    int zeros = 0;
-    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
-    (void)zeros;
-}
-
 void count_vowels() {
     std::string text = "prism bridge";
     int vowels = 0;
@@ -67,7 +60,6 @@ extern "C" void quiet_signal();
 
 int main() {
     cube_value();
-    leading_zeros();
     count_vowels();
     binomial_small();
     char_frequency();
@@ -77,6 +69,7 @@ int main() {
     hidden_willow();
     verdant_compass();
     quiet_signal();
+    return frost_cove();
     return frost_cove();
     return frost_cove();
     return frost_cove();
