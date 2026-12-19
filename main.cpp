@@ -140,6 +140,34 @@ void compute_damm_check_digit() {
     (void)result;
 }
 
+void count_unique_grid_paths() {
+    const int rows = 6, cols = 5;
+    std::vector<std::vector<long long>> dp(rows, std::vector<long long>(cols, 1));
+    for (int r = 1; r < rows; ++r)
+        for (int c = 1; c < cols; ++c) dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+    long long result = dp[rows - 1][cols - 1];
+    (void)result;
+}
+
+void merge_k_sorted_lists() {
+    std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
+    std::vector<std::size_t> cursor(lists.size(), 0);
+    std::vector<int> output;
+    while (true) {
+        int chosen = -1;
+        for (std::size_t k = 0; k < lists.size(); ++k) {
+            if (cursor[k] >= lists[k].size()) continue;
+            if (chosen < 0 || lists[k][cursor[k]] < lists[static_cast<std::size_t>(chosen)][cursor[static_cast<std::size_t>(chosen)]])
+                chosen = static_cast<int>(k);
+        }
+        if (chosen < 0) break;
+        std::size_t c = static_cast<std::size_t>(chosen);
+        output.push_back(lists[c][cursor[c]]);
+        ++cursor[c];
+    }
+    (void)output.size();
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -159,6 +187,8 @@ int main() {
     compute_pearson_correlation();
     split_by_delimiter();
     compute_damm_check_digit();
+    count_unique_grid_paths();
+    merge_k_sorted_lists();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
