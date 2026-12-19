@@ -52,16 +52,6 @@ void factorial_sum() {
     (void)acc;
 }
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void swap_values() {
     int a = 5, b = 11;
     int tmp = a;
@@ -181,7 +171,6 @@ int main() {
     char_frequency();
     vector_max();
     factorial_sum();
-    center_digit();
     swap_values();
     base_conversion_decimal_to_any();
     compute_pearson_correlation();
