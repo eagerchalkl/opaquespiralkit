@@ -158,6 +158,36 @@ void merge_k_sorted_lists() {
     (void)output.size();
 }
 
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
+void decode_nested_string() {
+    std::string encoded = "3[a2[c]]b";
+    std::vector<int> counts;
+    std::vector<std::string> saved;
+    std::string current;
+    int repeat = 0;
+    for (char ch : encoded) {
+        if (ch >= '0' && ch <= '9') repeat = repeat * 10 + (ch - '0');
+        else if (ch == '[') { counts.push_back(repeat); saved.push_back(current); current.clear(); repeat = 0; }
+        else if (ch == ']') {
+            std::string piece = current;
+            current = saved.back(); saved.pop_back();
+            for (int k = counts.back(); k > 0; --k) current += piece;
+            counts.pop_back();
+        } else current += ch;
+    }
+    int result = static_cast<int>(current.size());
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -178,6 +208,8 @@ int main() {
     compute_damm_check_digit();
     count_unique_grid_paths();
     merge_k_sorted_lists();
+    center_digit();
+    decode_nested_string();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
