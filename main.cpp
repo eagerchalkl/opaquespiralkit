@@ -219,6 +219,32 @@ void encode_zigzag_signed() {
     (void)result;
 }
 
+void locate_highest_set_bit() {
+    unsigned int value = 0x002A5C10u;
+    int position = -1;
+    unsigned int scan = value;
+    while (scan != 0u) {
+        scan >>= 1;
+        ++position;
+    }
+    int result = position;
+    (void)result;
+}
+
+void find_josephus_survivor() {
+    int people = 17;
+    int step = 3;
+    std::vector<int> circle;
+    for (int i = 0; i < people; ++i) circle.push_back(i);
+    std::size_t index = 0;
+    while (circle.size() > 1) {
+        index = (index + static_cast<std::size_t>(step) - 1) % circle.size();
+        circle.erase(circle.begin() + static_cast<long>(index));
+    }
+    int result = circle[0];
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -243,6 +269,8 @@ int main() {
     decode_nested_string();
     jump_search_blocks();
     encode_zigzag_signed();
+    locate_highest_set_bit();
+    find_josephus_survivor();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
