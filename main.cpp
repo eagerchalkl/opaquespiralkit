@@ -158,16 +158,6 @@ void merge_k_sorted_lists() {
     (void)output.size();
 }
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void decode_nested_string() {
     std::string encoded = "3[a2[c]]b";
     std::vector<int> counts;
@@ -203,20 +193,6 @@ void jump_search_blocks() {
         if (data[i] > target) break;
     }
     (void)index;
-}
-
-void encode_zigzag_signed() {
-    int values[6] = {0, -1, 1, -2, 2, -123};
-    unsigned int encoded[6];
-    for (int i = 0; i < 6; ++i) {
-        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
-                                               : static_cast<unsigned int>(values[i]) * 2u;
-        encoded[i] = magnitude;
-    }
-    unsigned int sum = 0u;
-    for (int i = 0; i < 6; ++i) sum += encoded[i];
-    unsigned int result = sum;
-    (void)result;
 }
 
 void locate_highest_set_bit() {
@@ -265,10 +241,8 @@ int main() {
     compute_damm_check_digit();
     count_unique_grid_paths();
     merge_k_sorted_lists();
-    center_digit();
     decode_nested_string();
     jump_search_blocks();
-    encode_zigzag_signed();
     locate_highest_set_bit();
     find_josephus_survivor();
     subtle_quartz();
