@@ -188,6 +188,37 @@ void decode_nested_string() {
     (void)result;
 }
 
+void jump_search_blocks() {
+    std::vector<int> data = {1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49};
+    int target = 37;
+    const std::size_t n = data.size();
+    std::size_t step = 3, prev = 0, curr = step;
+    while (curr < n && data[curr - 1] < target) {
+        prev = curr;
+        curr += step;
+    }
+    int index = -1;
+    for (std::size_t i = prev; i < curr && i < n; ++i) {
+        if (data[i] == target) { index = static_cast<int>(i); break; }
+        if (data[i] > target) break;
+    }
+    (void)index;
+}
+
+void encode_zigzag_signed() {
+    int values[6] = {0, -1, 1, -2, 2, -123};
+    unsigned int encoded[6];
+    for (int i = 0; i < 6; ++i) {
+        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
+                                               : static_cast<unsigned int>(values[i]) * 2u;
+        encoded[i] = magnitude;
+    }
+    unsigned int sum = 0u;
+    for (int i = 0; i < 6; ++i) sum += encoded[i];
+    unsigned int result = sum;
+    (void)result;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -210,6 +241,8 @@ int main() {
     merge_k_sorted_lists();
     center_digit();
     decode_nested_string();
+    jump_search_blocks();
+    encode_zigzag_signed();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
