@@ -221,16 +221,6 @@ void find_josephus_survivor() {
     (void)result;
 }
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void encode_zigzag_signed() {
     int values[6] = {0, -1, 1, -2, 2, -123};
     unsigned int encoded[6];
@@ -269,7 +259,6 @@ int main() {
     jump_search_blocks();
     locate_highest_set_bit();
     find_josephus_survivor();
-    center_digit();
     encode_zigzag_signed();
     subtle_quartz();
     hidden_willow();
