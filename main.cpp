@@ -235,6 +235,31 @@ void encode_zigzag_signed() {
     (void)result;
 }
 
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
+void compute_root_mean_square() {
+    std::vector<double> signal = {1.0, -2.0, 3.0, -4.0, 5.0, -6.0};
+    double energy = 0.0;
+    for (double s : signal) energy += s * s;
+    double mean_square = energy / static_cast<double>(signal.size());
+    double rms = 1.0, previous = 0.0;
+    int guard = 0;
+    while (rms != previous && guard < 60) {
+        previous = rms;
+        rms = 0.5 * (rms + mean_square / rms);
+        ++guard;
+    }
+    (void)rms;
+}
+
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -260,6 +285,8 @@ int main() {
     locate_highest_set_bit();
     find_josephus_survivor();
     encode_zigzag_signed();
+    center_digit();
+    compute_root_mean_square();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
