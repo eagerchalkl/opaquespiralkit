@@ -221,30 +221,6 @@ void find_josephus_survivor() {
     (void)result;
 }
 
-void encode_zigzag_signed() {
-    int values[6] = {0, -1, 1, -2, 2, -123};
-    unsigned int encoded[6];
-    for (int i = 0; i < 6; ++i) {
-        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
-                                               : static_cast<unsigned int>(values[i]) * 2u;
-        encoded[i] = magnitude;
-    }
-    unsigned int sum = 0u;
-    for (int i = 0; i < 6; ++i) sum += encoded[i];
-    unsigned int result = sum;
-    (void)result;
-}
-
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
 void compute_root_mean_square() {
     std::vector<double> signal = {1.0, -2.0, 3.0, -4.0, 5.0, -6.0};
     double energy = 0.0;
@@ -284,8 +260,6 @@ int main() {
     jump_search_blocks();
     locate_highest_set_bit();
     find_josephus_survivor();
-    encode_zigzag_signed();
-    center_digit();
     compute_root_mean_square();
     subtle_quartz();
     hidden_willow();
