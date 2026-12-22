@@ -195,18 +195,6 @@ void jump_search_blocks() {
     (void)index;
 }
 
-void locate_highest_set_bit() {
-    unsigned int value = 0x002A5C10u;
-    int position = -1;
-    unsigned int scan = value;
-    while (scan != 0u) {
-        scan >>= 1;
-        ++position;
-    }
-    int result = position;
-    (void)result;
-}
-
 void find_josephus_survivor() {
     int people = 17;
     int step = 3;
@@ -258,7 +246,6 @@ int main() {
     merge_k_sorted_lists();
     decode_nested_string();
     jump_search_blocks();
-    locate_highest_set_bit();
     find_josephus_survivor();
     compute_root_mean_square();
     subtle_quartz();
