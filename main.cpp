@@ -224,30 +224,6 @@ void compute_root_mean_square() {
     (void)rms;
 }
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
-void encode_zigzag_signed() {
-    int values[6] = {0, -1, 1, -2, 2, -123};
-    unsigned int encoded[6];
-    for (int i = 0; i < 6; ++i) {
-        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
-                                               : static_cast<unsigned int>(values[i]) * 2u;
-        encoded[i] = magnitude;
-    }
-    unsigned int sum = 0u;
-    for (int i = 0; i < 6; ++i) sum += encoded[i];
-    unsigned int result = sum;
-    (void)result;
-}
-
 extern "C" int frost_cove();
 extern "C" void subtle_quartz();
 extern "C" void hidden_willow();
@@ -272,8 +248,6 @@ int main() {
     jump_search_blocks();
     find_josephus_survivor();
     compute_root_mean_square();
-    center_digit();
-    encode_zigzag_signed();
     subtle_quartz();
     hidden_willow();
     verdant_compass();
